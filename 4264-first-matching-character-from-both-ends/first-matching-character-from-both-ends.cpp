@@ -6,12 +6,17 @@ public:
 
         
 
-        for(int i=0 ; i<n ; i++){
+        for(int i=0 ; i<n/2 ; i++){
             if(s[i] == s[n-i-1]){
                 index=i;
                 break;
             }
         }
+
+        if(index==-1 && n%2==1){
+            return n/2;
+        }
+
         return index ;
     }
 };
