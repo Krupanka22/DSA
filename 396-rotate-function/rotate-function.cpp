@@ -11,7 +11,7 @@ public:
             sum += nums[i];
         }
         long long ans = init ;
-        for(int i=n ; i>=0 ; i--){
+        for(int i=n ; i>0 ; i--){
             long long temp = init - (nums[i]*n) + sum - nums[i];
 
             ans = max(temp , ans);
