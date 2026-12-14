@@ -1,21 +1,16 @@
 class Solution {
 public:
     vector<int> recoverOrder(vector<int>& order, vector<int>& friends) {
-        unordered_set<int> s ;
-        int n=order.size();
-        int m= friends.size();
+        vector<bool> present(order.size() + 1, false);
 
-        for(int i=0 ; i<m ; i++){
-            s.insert(friends[i]);
-        }
+        for (int x : friends)
+            present[x] = true;
 
-        int j=0 ;
+        int j = 0;
 
-        for(int i=0 ; i<n ; i++){
-            if(s.count(order[i])){
-                friends[j]=order[i];
-                j++;
-            }
+        for (int x : order) {
+            if (present[x])
+                friends[j++] = x;
         }
 
         return friends;
