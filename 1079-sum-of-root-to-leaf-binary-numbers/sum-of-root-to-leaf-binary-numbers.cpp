@@ -11,42 +11,22 @@
  */
 class Solution {
 public:
-    void traverse(TreeNode* root , vector<int> &temp , vector<vector<int>> &store){
+    int traverse(TreeNode* root ,int value){
         if(root==NULL)  {
-            return;
+            return 0;
+        }
+        value = value * 2 + root->val ;
+
+        if(!root->left && !root->right){
+            return value ;
         }
 
-        temp.push_back(root->val);
+        return traverse(root->left , value)+traverse(root->right , value);
 
-        if (root->left == NULL && root->right == NULL) {
-            store.push_back(temp);
-        }
-
-    
-
-        traverse(root->left , temp , store);
-        traverse(root->right , temp , store);
-
-        temp.pop_back();
+        
     }
 
     int sumRootToLeaf(TreeNode* root) {
-        vector<int> temp ;
-        vector<vector<int>> store ;
-
-        traverse(root,temp , store);
-
-        int n = store.size() ;
-        int ans = 0 ;
-
-        for(int i =0 ; i<n ; i++){
-            int m = store[i].size() ;
-
-            for(int j=0 ; j<m  ; j++){
-                ans += store[i][j] * pow(2,m-j-1);
-            }
-        }
-
-        return ans ;
+           return  traverse(root , 0);
     }
 };
