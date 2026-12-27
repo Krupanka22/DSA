@@ -21,8 +21,10 @@ public:
             return value ;
         }
 
-        return traverse(root->left , value)+traverse(root->right , value);
+        int left = traverse(root->left , value);
+        int right = traverse(root->right , value);
 
+        return left+right ;
         
     }
 
