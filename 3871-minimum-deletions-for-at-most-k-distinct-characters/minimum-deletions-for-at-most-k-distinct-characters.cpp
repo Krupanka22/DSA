@@ -9,7 +9,6 @@ public:
 
         int n = mpp.size();
 
-        if (n <= k) return 0;
 
         vector<int> freq;
 
