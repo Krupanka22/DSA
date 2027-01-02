@@ -11,12 +11,11 @@ public:
     }
     int addDigits(int num) {
         int ans = 0 ;
-        
+        converter(num , ans);
+        num = ans ;
 
-        while(num > 9){
-            ans= 0 ;
-            converter(num , ans);
-            num = ans ;
+        if(num>9){
+            num =  addDigits(num);
         }
 
         return num ;
